@@ -45,8 +45,7 @@ public class RequestLoggingFilter implements Filter {
         // After processing, try to read the resolved handler to get controller info.
         Object handler = req.getAttribute(HandlerMapping.BEST_MATCHING_HANDLER_ATTRIBUTE);
         String controllerName = "UnknownController";
-        if (handler instanceof HandlerMethod) {
-            HandlerMethod hm = (HandlerMethod) handler;
+        if (handler instanceof HandlerMethod hm) {
             controllerName = hm.getBeanType().getSimpleName();
         } else if (handler != null) {
             controllerName = handler.getClass().getSimpleName();

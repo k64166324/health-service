@@ -61,8 +61,8 @@ public class UsersController {
                     if (v == null) {
                         return false;
                     }
-                    if (v instanceof Number) {
-                        return ((Number) v).intValue() == userId;
+                    if (v instanceof Number number) {
+                        return number.intValue() == userId;
                     }
                     try {
                         return Integer.parseInt(String.valueOf(v)) == userId;
